@@ -64,18 +64,43 @@ export const ChatProvider = ({ children }) => {
     });
   };
 
-  const createChannel = async (name, type = "public") => {
+  const createChannel = async (name, type = "public", password = "") => {
     const res = await fetch(`${import.meta.env.VITE_API_URL}/channels`, {
       method: "POST",
       headers: { 
         "Content-Type": "application/json",
         Authorization: `Bearer ${user.token}` 
       },
-      body: JSON.stringify({ name, type })
+      body: JSON.stringify({ name, type, password })
     });
     const newChannel = await res.json();
-    setChannels([...channels, newChannel]);
-    setActiveChannel(newChannel);
+    if (res.ok) {
+      setChannels(prev => [...prev, newChannel]);
+      setActiveChannel(newChannel);
+    }
+    return { ok: res.ok, data: newChannel };
+  };
+
+  // Attempt to join a private channel with a password.
+  // Returns { ok, message } so the caller can show errors.
+  const joinChannel = async (channelId, password) => {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/channels/${channelId}/join`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${user.token}`
+      },
+      body: JSON.stringify({ password })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      // Update the channel in local state to reflect the user is now a member
+      setChannels(prev =>
+        prev.map(ch => (ch._id === channelId ? { ...ch, members: data.members } : ch))
+      );
+      setActiveChannel(data);
+    }
+    return { ok: res.ok, message: data.message };
   };
 
   return (
@@ -85,9 +110,11 @@ export const ChatProvider = ({ children }) => {
       setActiveChannel,
       messages,
       sendMessage,
-      createChannel
+      createChannel,
+      joinChannel,
     }}>
       {children}
     </ChatContext.Provider>
   );
 };
+

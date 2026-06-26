@@ -275,3 +275,332 @@ body {
   font-size: 15px;
   outline: none;
 }
+
+/* ─── Channel List Items ─── */
+.channel-item {
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  background-color: transparent;
+  transition: background-color 0.15s, color 0.15s;
+  min-height: 40px;
+}
+
+.channel-item:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-normal);
+}
+
+.channel-item-active {
+  background-color: var(--hover-bg-active) !important;
+  color: var(--text-header) !important;
+}
+
+.channel-icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+.channel-item-active .channel-icon {
+  opacity: 1;
+}
+
+.channel-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
+.channel-name {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.channel-creator {
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+.channel-item-active .channel-creator {
+  opacity: 0.85;
+}
+
+.channel-lock-badge {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  opacity: 0.55;
+}
+
+/* ─── Create Channel Form ─── */
+.create-channel-form {
+  padding: 6px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.create-channel-input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 13px;
+  background: var(--bg-tertiary);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text-normal);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.create-channel-input:focus {
+  border-color: var(--brand);
+}
+
+.create-channel-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Private toggle switch */
+.private-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.toggle-switch {
+  width: 32px;
+  height: 18px;
+  background: var(--bg-primary);
+  border-radius: 9px;
+  position: relative;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.toggle-switch.toggle-on {
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.toggle-thumb {
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: left 0.2s;
+}
+
+.toggle-switch.toggle-on .toggle-thumb {
+  left: 16px;
+}
+
+.create-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.create-password-icon {
+  position: absolute;
+  left: 8px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.create-password-wrap .create-channel-input {
+  padding-left: 26px;
+}
+
+.create-channel-submit {
+  width: 100%;
+  padding: 7px 12px;
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.create-channel-submit:hover {
+  background: var(--brand-hover);
+}
+
+/* ─── Password Modal ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.password-modal {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 28px 28px 24px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.password-modal-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(88, 101, 242, 0.15);
+  border: 1px solid rgba(88, 101, 242, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  margin: 0 auto;
+}
+
+.password-modal-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-header);
+}
+
+.password-modal-subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-modal-input {
+  width: 100%;
+  padding: 10px 40px 10px 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  color: var(--text-normal);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.password-modal-input:focus {
+  border-color: var(--brand);
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.password-toggle-btn:hover {
+  color: var(--text-normal);
+}
+
+.password-error {
+  font-size: 12px;
+  color: var(--danger);
+  background: rgba(218, 55, 60, 0.1);
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin: 0;
+}
+
+.password-modal-cancel {
+  flex: 1;
+  padding: 9px 16px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text-muted);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.password-modal-cancel:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-normal);
+}
+
+.password-modal-submit {
+  flex: 2;
+  padding: 9px 16px;
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.password-modal-submit:hover:not(:disabled) {
+  background: var(--brand-hover);
+}
+
+.password-modal-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
